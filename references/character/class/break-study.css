@@ -1,0 +1,5 @@
+#trial {
+  top: 2%; left: 50%; transform: translateX(-50%); text-align: center;
+  padding: .42em 1.6em; color: #fff5d2; font-size: 1.05cqw;
+}
+#trial strong { display: block; font: bold 1.2em Georgia,serif; color: #ffdc85 }

@@ -1,0 +1,13 @@
+{
+  "name": "bellwood-motion-study",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node pack.js",
+    "start": "python -m http.server 8174 --bind 127.0.0.1",
+    "test": "node --test combat.test.js"
+  },
+  "dependencies": {
+    "phaser": "4.3.0"
+  }
+}

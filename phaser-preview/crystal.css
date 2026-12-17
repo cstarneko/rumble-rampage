@@ -1,0 +1,223 @@
+main > #guide { pointer-events: auto }
+main:not(.crystalline) #guide, .crystal { display: none }
+.crystalline {
+  --foil: linear-gradient(165deg,#fffbd0,#b07c45 22%,#fae5a5 46%,#926132 71%,#fff3bf);
+  --navy: linear-gradient(#192c46f5,#081428f5 55%,#101c32f5);
+  --plate: var(--navy);
+  --gold: #f5da9c;
+  --trim: #cdab6f;
+  --cut: polygon(0 50%,5% 0,95% 0,100% 50%,95% 100%,5% 100%);
+}
+.crystalline::after { background: linear-gradient(#04112861,transparent 19% 72%,#030f266e) }
+.crystalline .frame {
+  border: 1px solid var(--trim); border-radius: 4px;
+  box-shadow: 0 0 0 1px #0a1727,0 3px 8px #030d1f6b,inset 0 0 0 2px #0c1e35;
+}
+.crystalline #status {
+  width: 19em; left: 3.8%; top: 4.3%; margin: 0; padding: .65em .95em .64em 4.2em;
+  font-size: 1.03cqw; border-radius: 4em .25em 1.8em 4em; transform: none; scale: 1;
+  background: linear-gradient(110deg,#182b4c,#0b1a32ee 70%,#0a1834b0);
+}
+.crystalline #portrait {
+  width: 6.15em; left: -2.45em; border: .14em solid #ffefbb;
+  box-shadow: 0 0 0 .16em #171d36,0 0 0 .25em #edc587,0 0 0 .34em #091425,0 .35em 1.1em #0008;
+}
+.crystalline #portrait .gem { width: .71em; height: .71em; left: calc(50% - .36em) }
+.crystalline #portrait .gem:first-child { top: -.56em }
+.crystalline #portrait .gem:last-child { bottom: -.56em }
+.crystalline .nameplate { margin: 0; border: 0; padding: 0; font-size: 1.47em }
+.crystalline #level { font-size: .72em; align-self: end; padding-bottom: .14em }
+.crystalline #className {
+  margin-top: .27em; border-top: 1px solid #ffdf944d; padding-top: .37em;
+  font: 700 .58em Georgia,serif; letter-spacing: .18em; text-transform: uppercase; color: #ffe3a5;
+}
+.crystalline #invincibility:not([hidden]), .crystalline #ironResolve:not([hidden]) {
+  top: 17%; left: 2.15%; font-size: 1.02cqw; padding: .36em .87em; border-radius: 2em;
+}
+.crystalline #ironResolve::before {
+  content: ""; width: .76em; height: .76em; transform: rotate(45deg);
+  background: var(--foil); box-shadow: 0 0 .55em #ffca5a;
+}
+.crystalline #invincibility:not([hidden]) + #ironResolve { margin-top: 2.6cqw }
+.crystalline nav {
+  top: 2.25%; right: 17.5%; gap: .65cqw; align-items: center; scale: 1;
+}
+.crystalline nav button { font-size: 1cqw }
+.crystalline #sound { width: 2.55em; height: 2.55em; padding: .46em; border-radius: 50% }
+.crystalline #play { padding: 0 .8em; height: 2.35em }
+.crystalline #mapButton, .crystalline .rule { display: none }
+.crystalline header {
+  display: block; top: 2.1%; left: auto; right: 1.4%; width: 15.4cqw;
+  text-align: center; transform: none; font-size: 1.29cqw; color: #fff0c6;
+}
+.crystalline #region {
+  display: block; padding: .16em .7em .23em; background: linear-gradient(90deg,transparent,#071531ed 14% 86%,transparent);
+  border-block: 1px solid; border-image: linear-gradient(90deg,transparent,#f5d189,transparent) 1;
+}
+#guide { right: 1.4%; top: 7.8%; width: 15.4cqw; font-size: 1cqw }
+#radar {
+  position: relative; display: block; width: 10.1em; height: 10.1em; margin: .42em auto 1.13em;
+  border-radius: 50%; padding: 0; font-size: inherit;
+  border: .15em solid #f7da95; background: repeating-conic-gradient(#e6cc95 0deg 1deg,#13233a 1deg 10deg);
+  box-shadow: 0 0 0 .15em #07172f,0 0 0 .24em #b69057,0 .3em .95em #040c1eb0;
+}
+#radar strong, #radar kbd {
+  position: absolute; padding: .08em .31em; border-radius: 50%;
+  background: #0d1d34; border: 1px solid #f2cf89; font: bold .89em/1.24 Georgia,serif;
+}
+#radar strong { top: -.87em; left: 50%; transform: translateX(-50%) }
+#radar kbd { right: -.14em; bottom: .12em; font-size: 1.04em }
+#radar #clock {
+  display: block; position: absolute; bottom: -.7em; left: 50%; transform: translateX(-50%);
+  z-index: 1; padding: .12em .56em; border: 1px solid var(--trim); background: #0b1932;
+  font: 700 .88em "Segoe UI",sans-serif; color: #fff0c6; border-radius: 2em;
+}
+#viewport { position: absolute; inset: .32em; border-radius: 50%; overflow: hidden; border: 1px solid #a58f64 }
+#viewport::after { content: ""; position: absolute; inset: 0; border-radius: 50%; box-shadow: inset 0 0 1.6em .45em #010b24ad }
+#terrain { position: absolute; top: 0; width: 150%; height: 100% }
+#terrain img { width: 100%; height: 100%; filter: brightness(.77) saturate(.95) }
+#terrain i { position: absolute; translate: -50% -50% }
+.landmark, #enemyPin {
+  width: .48em; height: .48em; rotate: 45deg; background: #ffdb76;
+  border: 1px solid #fff9dc; box-shadow: 0 0 0 1px #492512;
+}
+#enemyPin { z-index: 1; width: .72em; height: .72em; background: #ff2854; border-color: #ffcfb7 }
+#heroPin {
+  width: 1.23em; height: 1.1em; z-index: 2; background: #fff;
+  clip-path: polygon(0 0,100% 50%,0 100%,19% 50%);
+}
+#heroPin::after { content: ""; position: absolute; inset: 20%; clip-path: inherit; background: #00d3ee }
+#quest {
+  position: relative; border-left: 2px solid var(--gold); color: #ecf6ff;
+  background: linear-gradient(105deg,#08142af5,#0e2136da 80%,#132138a8);
+  padding: .44em .86em .68em; box-shadow: 0 .2em .8em #040e2036;
+}
+#quest summary {
+  list-style: none; color: var(--gold); text-transform: uppercase; letter-spacing: .13em;
+  cursor: pointer; font: bold .77em/1.65 "Segoe UI",sans-serif;
+}
+#quest summary::before { content: ""; display: inline-block; width: .56em; height: .56em; margin: 0 .7em .08em 0; rotate: 45deg; background: var(--foil) }
+#quest summary::after {
+  content: ""; float: right; width: .5em; height: .5em; margin-top: .37em;
+  rotate: 45deg; border-bottom: 2px solid; border-right: 2px solid;
+}
+#quest[open] summary::after { rotate: 225deg; margin-top: .69em }
+#quest:not([open]) { padding-bottom: .44em }
+#quest strong { display: block; margin: .18em 0; font: bold 1.17em Georgia,serif; color: #fff4d6 }
+#objective { font-size: .94em; font-weight: 500; line-height: 1.4 }
+
+/* The resource wings frame the action row; their tracks still use the live HUD fills. */
+.crystalline #meters { inset: 0; pointer-events: none; font-size: 1cqw }
+.crystalline .meter {
+  position: absolute; display: flex; justify-content: center; align-items: center; gap: .52em;
+  bottom: 3.95em; width: 17.4em; height: 3.85em; isolation: isolate;
+  filter: drop-shadow(0 .25em .3em #020b1eb0);
+}
+.crystalline .meter::before, .crystalline .meter::after {
+  content: ""; position: absolute; inset: 0; clip-path: var(--wing); z-index: -3; background: var(--foil);
+}
+.crystalline .meter::after { inset: .13em .22em; background: #081226; z-index: -2 }
+.crystalline .meter > svg:first-child { display: none }
+.crystalline .meter > span {
+  font-size: .9em; font-weight: 800; color: var(--shine); text-shadow: 0 1px 3px #04132b;
+}
+.crystalline .meter output { font-size: 1.25em; color: white; font-weight: 700; text-shadow: 0 2px 3px #000,0 0 5px #06112f }
+.crystalline .meter .track {
+  position: absolute; inset: .36em .56em; height: auto; border-radius: 0; z-index: -1;
+  clip-path: var(--wing); background: #283144; box-shadow: none;
+}
+.crystalline .meter .track div {
+  background: linear-gradient(#fff9,transparent 12%,#ffffff20 13% 45%,#07112a40 46% 77%,transparent 96%,#fff8),
+    linear-gradient(95deg,var(--bright),var(--dark));
+}
+.crystalline .crystal { display: block; position: absolute; width: 7.85em; overflow: visible; filter: drop-shadow(0 .17em .23em #071122) }
+.crystalline #hpGauge {
+  --wing: polygon(0 50%,18% 0,85% 0,100% 100%,18% 100%);
+  --bright: #fa3451; --shine: #ffdcbd; --dark: #790b31;
+  left: 8%; padding: 0 .2em 0 2.2em;
+}
+.crystalline #hpGauge .track { left: 3.25em; clip-path: polygon(0 0,82% 0,100% 100%,0 100%) }
+.crystalline #hpGauge .crystal { left: -2.86em }
+.crystalline #mpGauge {
+  --wing: polygon(15% 0,82% 0,100% 50%,82% 100%,0 100%);
+  --bright: #149aff; --shine: #c6faff; --dark: #123794;
+  right: 8%; padding: 0 2.2em 0 .2em;
+}
+.crystalline #mpGauge .track { right: 3.25em; clip-path: polygon(18% 0,100% 0,100% 100%,0 100%) }
+.crystalline #mpGauge .crystal { right: -2.86em; transform: scaleX(-1) }
+.crystalline #mpGauge .track div { transform-origin: right }
+.crystalline #spGauge {
+  --wing: var(--cut); --bright: #ffcb4d; --shine: #fff5ba; --dark: #b86a11;
+  bottom: 9.09em; left: 34%; width: 32%; height: 1.5em; gap: .42em;
+}
+.crystalline #spGauge .track { inset: .24em .5em }
+.crystalline #spGauge .track div {
+  background: linear-gradient(#fff4ac,#ffcc47 43%,#de8617 51%,#ffcc51);
+}
+.crystalline #spGauge .track::after {
+  content: ""; position: absolute; inset: 0; background: linear-gradient(90deg,transparent 34%,#39210a97 42% 58%,transparent 66%);
+}
+.crystalline #spGauge output, .crystalline #spGauge span { font-size: .93em; text-shadow: 0 1px 2px #312015,0 0 3px #2b1910,0 0 5px #150f08 }
+.crystalline #hotbar {
+  --slot: 4.05cqw;
+  font-size: var(--slot); justify-content: space-between; align-items: center; gap: 0;
+  width: 50cqw; height: 5.95cqw; bottom: 2.94cqw; border: 0; box-shadow: none;
+  background: none; padding: 0 .58em .12em; isolation: isolate;
+  filter: drop-shadow(0 .08em .1em #020b1e99);
+}
+.crystalline #hotbar::before, .crystalline #hotbar::after {
+  inset: 0; width: auto; height: auto; z-index: -2; transform: none; border: 0; box-shadow: none;
+  background: var(--foil); clip-path: polygon(0 0,31% 0,33% 6%,67% 6%,69% 0,100% 0,96% 100%,4% 100%);
+}
+.crystalline #hotbar::after {
+  inset: .035em .048em; z-index: -1;
+  background: linear-gradient(#1a3652,#081328 30% 78%,#1a3047);
+}
+.crystalline .slot { border-radius: .08em; box-shadow: 0 0 0 1px #efd39c,0 0 0 3px #030c1e,0 0 .12em .045em #e3ac5766 }
+.crystalline .slot.secondary { width: .88em }
+.crystalline .slot.unique { border-radius: .12em; box-shadow: 0 0 0 .03em #ffe9a2,0 0 0 .07em #9b6635 }
+.crystalline .slot.ultimate {
+  width: 1.13em; border-radius: .1em;
+  box-shadow: 0 0 0 .04em #ffedbb,0 0 .23em .08em #ffd26d94;
+}
+.crystalline .ultimate::before { inset: -.108em }
+.crystalline .slot.ultimate .art { border: .04em solid #ffe39a }
+.crystalline .slot.empowered { box-shadow: 0 0 0 .045em #fff5b8,0 0 .33em .15em #ffbd39 }
+.crystalline .slot.protected { box-shadow: 0 0 0 .045em #b5ffff,0 0 .27em .13em #22deff }
+.crystalline .slot:not(.utility) kbd {
+  right: 50%; transform: translateX(50%); bottom: -.63em; border: 1px solid #d8b676;
+  color: #fff6da; padding: 0 .4em; min-width: 1.65em; font: bold .235em/1.25 "Segoe UI",sans-serif;
+  border-radius: .25em; background: linear-gradient(#1b3049,#081328);
+}
+.crystalline .utility kbd { font-size: .19em; line-height: 1.25; min-width: 1em }
+.crystalline .slot .price { display: none }
+.crystalline .slot .timer { font-size: .36em }
+.crystalline .slot .lock { left: .06em; bottom: .09em; width: .16em; height: .13em }
+.crystalline .slot .lock::before { width: 54%; left: 12%; height: 60%; top: -72% }
+.crystalline .divider { width: .025em; position: relative }
+.crystalline .divider::after {
+  content: ""; position: absolute; left: -.05em; top: 45%; width: .12em; height: .12em;
+  transform: rotate(45deg); background: var(--foil);
+}
+.crystalline #experience {
+  left: 8%; right: 8%; bottom: .55cqw; height: 1.83cqw; border-radius: .3em;
+  font-size: .96cqw; gap: .9em; padding: 0 1.2em; background: #07152aeb;
+}
+.crystalline #experience .track { height: .54em; --light: #74f7cf; --deep: #148d7d; border-radius: 0 }
+.crystalline #experience #progress { color: #99f5de }
+.crystalline #chain { bottom: 10.9cqw; right: 6%; font-size: 1.48cqw }
+.crystalline #notices { bottom: 11.35cqw; font-size: 1.01cqw }
+.crystalline #tooltip {
+  bottom: 11.1cqw; left: 2%; border-radius: .45em; width: 21cqw;
+  padding: .9em 1.1em; font-size: 1.01cqw;
+}
+.crystalline #tooltip strong { font-size: 1.24em }
+.crystalline #tooltip em { font-size: .92em }
+@container (max-width: 950px) {
+  .crystalline #guide { font-size: 1.21cqw; width: 18cqw }
+  .crystalline header { width: 18cqw; font-size: 1.5cqw }
+  .crystalline nav { right: 20.5%; top: 2% }
+  .crystalline nav button, .crystalline #tooltip { font-size: 1.3cqw }
+  .crystalline #tooltip { width: 26cqw }
+  .crystalline #status { font-size: 1.15cqw }
+}

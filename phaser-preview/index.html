@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Aetheria Village | Rumble Rampage</title>
+<link rel="stylesheet" href="hud.css">
+<link rel="stylesheet" href="crystal.css">
+<main>
+  <div id="game"></div>
+  <section id="status" class="frame" aria-label="Character status">
+    <button id="portrait" type="button" disabled aria-label="Switch Vanguard appearance">
+      <i class="gem"></i><span id="appearance"></span><i class="gem"></i>
+    </button>
+    <div class="nameplate"><strong id="name"></strong><span id="level"></span><span id="className"></span></div>
+    <div id="meters"></div>
+  </section>
+  <div id="invincibility" class="frame" hidden>
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+      <path d="M12 2L21 6V11Q21 18 12 22Q3 18 3 11V6Z"/>
+      <path d="M12 6L13 10L17 11L13 12L12 17L11 12L7 11L11 10Z" fill="#ffde78" stroke="none"/>
+    </svg>
+    Invincible <span></span>
+  </div>
+  <div id="ironResolve" class="frame" hidden>Iron Resolve <span></span></div>
+  <header><span id="region">Aetheria Village</span><div class="rule"><i class="gem"></i></div></header>
+  <nav aria-label="Game controls">
+    <button id="mapButton" class="frame" aria-expanded="false" aria-controls="atlas"><time id="clock"></time> Map <kbd>M</kbd></button>
+    <button id="play" class="frame">Watch demo</button>
+    <button id="sound" class="frame" aria-label="Sound off" aria-pressed="false" title="Enable sound">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path fill="currentColor" d="M2 9h4l6-5v16l-6-5H2z"/>
+        <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <path class="muted" d="m16 10 5 5m-5 0 5-5"/>
+          <path class="audible" d="M15 9q3 3 0 6m3-9q6 6 0 12"/>
+        </g>
+      </svg>
+    </button>
+  </nav>
+  <div id="context" class="prompt frame" hidden></div>
+  <div id="nearby" class="prompt frame" hidden></div>
+  <div id="chain"></div>
+  <div id="notices" role="status"></div>
+  <aside id="service" class="frame" aria-live="polite" hidden>
+    <button id="closeService" type="button" class="frame">Close <kbd>Esc</kbd></button>
+    <strong></strong>
+    <p></p>
+  </aside>
+  <div id="hotbar" class="frame" role="group" aria-label="Skills and actions"></div>
+  <section id="experience" class="frame" aria-label="Experience">
+    <strong id="expLevel"></strong>
+    <div class="track" aria-hidden="true"><div id="expFill"></div></div>
+    <span id="exp"></span><strong id="progress"></strong>
+  </section>
+  <aside id="tooltip" class="frame" role="tooltip" hidden></aside>
+  <aside id="atlas" class="frame" aria-label="World map" hidden>
+    <button id="closeMap" class="frame" aria-label="Close map">&times;</button>
+    <strong>World Map</strong>
+    <div id="roads"></div>
+    <div id="chartFrame"><img id="chart" alt="Local landmarks"><div id="pins"></div><i id="position"></i></div>
+    <footer>Gold &middot; Current region &nbsp; / &nbsp; Cyan &middot; You &nbsp; / &nbsp; M to close</footer>
+  </aside>
+</main>
+<script src="node_modules/phaser/dist/phaser.min.js"></script>
+<script type="module" src="scene.js"></script>
+</html>

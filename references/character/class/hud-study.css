@@ -1,0 +1,6 @@
+main > #compare {
+  pointer-events: auto; top: 2%; left: 50%; transform: translateX(-50%); padding: .42em .78em;
+  font-size: clamp(11px,1cqw,17px); opacity: .87;
+}
+#compare:hover, #compare:focus-visible { opacity: 1 }
+main:not(.crystalline) #compare { top: 10% }
